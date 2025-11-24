@@ -1,0 +1,46 @@
+[project]
+name = "sae-bimodality"
+version = "0.1.0"
+description = "Implementation of SAE bimodality paper"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "black[jupyter]>=25.9.0",
+    "blobfile>=3.1.0",
+    "boostedblob>=1.0.0",
+    "datasets<4.0.0", # skylion openwebtext fails to load with datasets 4.0.0 currently, pending https://huggingface.co/datasets/Skylion007/openwebtext/discussions/22
+    "ipykernel>=7.1.0",
+    "ipywidgets>=8.1.8",
+    "isort>=7.0.0",
+    "matplotlib>=3.10.7",
+    "mlflow>=3.5.1",
+    "nnsight>=0.5.10",
+    "orjson>=3.11.4",
+    "pip>=25.3",
+    "ruff>=0.14.3",
+    "sae-lens>=6.20.1",
+    "scikit-learn>=1.7.2",
+    "seaborn>=0.13.2",
+    "tables>=3.10.1",
+    "torch>=2.9.0",
+    "zstandard>=0.25.0",
+]
+
+[tool.uv]
+cache-dir = "/user-volume/.uv_cache"
+
+[tool.ruff.lint]
+    # Ignore jaxtyping
+    ignore = ["F722", "F821", "E402", "E722"]
+
+[tool.black]
+    line-length=100 # Set line length to 100 to match other tools
+
+[tool.isort]
+# Sort imports alphabetically
+profile = "black"
+force_sort_within_sections = true
+lexicographical = true
+single_line_exclusions = ['typing']
+order_by_type = false
+group_by_package = true
